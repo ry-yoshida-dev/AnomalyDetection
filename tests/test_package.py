@@ -7,10 +7,10 @@ from importlib.metadata import requires
 from typing import cast
 
 import numpy as np
+from array_type import NumericArray
 
 import anomaly_detection
 from anomaly_detection.feature_validator import FeatureValidator
-from anomaly_detection.types import NumericArray
 
 
 class TestPackageLayout(unittest.TestCase):
@@ -20,7 +20,7 @@ class TestPackageLayout(unittest.TestCase):
             re.split(r"[\s<>=!~;\[@]", requirement, maxsplit=1)[0]
             for requirement in requirements
         }
-        self.assertEqual(names, {"data-scaler", "numpy", "scikit-learn"})
+        self.assertEqual(names, {"array-type", "data-scaler", "numpy", "scikit-learn"})
 
     def test_exports_shared_options(self) -> None:
         self.assertEqual(anomaly_detection.FeatureScaling.NONE.value, "none")

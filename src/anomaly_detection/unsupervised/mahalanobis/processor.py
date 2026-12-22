@@ -4,10 +4,10 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import FloatArray
 from sklearn.base import clone
 from sklearn.covariance import LedoitWolf
 
-from ...types import FloatArray
 from ..processor import UnsupervisedProcessor
 from ..training_folds import TrainingFolds
 

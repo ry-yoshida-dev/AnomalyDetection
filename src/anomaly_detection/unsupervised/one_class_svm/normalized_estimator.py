@@ -2,10 +2,9 @@ from __future__ import annotations
 
 from typing import override
 
+from array_type import FloatArray
 from numpy.typing import ArrayLike
 from sklearn.svm import OneClassSVM
-
-from ...types import FloatArray
 
 
 class NormalizedOneClassSVM(OneClassSVM):

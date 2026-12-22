@@ -5,11 +5,11 @@ from dataclasses import dataclass, field
 from typing import override
 
 import numpy as np
+from array_type import FloatArray, NumericArray
 from data_scaler import FeatureScaling, Scaler
 from sklearn.exceptions import NotFittedError
 
 from ..processor import AnomalyProcessor
-from ..types import FloatArray, NumericArray
 
 
 @dataclass(eq=False)

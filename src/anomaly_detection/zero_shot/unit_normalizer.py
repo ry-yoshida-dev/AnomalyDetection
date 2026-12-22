@@ -1,8 +1,7 @@
 from __future__ import annotations
 
 import numpy as np
-
-from ..types import FloatArray, NumericArray
+from array_type import FloatArray, NumericArray
 
 
 class UnitNormalizer:

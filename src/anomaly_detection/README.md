@@ -8,7 +8,6 @@ Normal or anomalous decisions on feature vectors. Each family of methods lives i
 
 | Component | Description |
 |-----------|-------------|
-| [types.py](./types.py) | Type aliases for features, scores, and decisions. |
 | [feature_validator.py](./feature_validator.py) | `FeatureValidator`, runtime checks of feature matrices. |
 | [parameter_validator.py](./parameter_validator.py) | `ParameterValidator`, runtime checks of parameter types, job counts, and seeds. |
 | [neighbors_metric.py](./neighbors_metric.py) | `NeighborsMetric` enum of distance metrics. |

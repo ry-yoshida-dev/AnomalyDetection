@@ -22,6 +22,7 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 dependencies = [
+    "array-type @ git+https://github.com/ry-yoshida-dev/ArrayType.git@9000dfb88da405c2bff976895afdfff6a76096b4",
     "data-scaler @ git+https://github.com/ry-yoshida-dev/DataScaler.git@fff3316a8cb5ddc689a5194f7183688f787da7c7",
     # Newer Python versions raise the floors to the first releases with wheels for them.
     "numpy>=2.2; python_version < '3.14'",

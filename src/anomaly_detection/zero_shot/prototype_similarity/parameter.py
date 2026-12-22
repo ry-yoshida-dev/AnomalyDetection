@@ -5,11 +5,11 @@ from dataclasses import dataclass
 from typing import Final, override
 
 import numpy as np
+from array_type import FloatArray, NumericArray
 
 from ...feature_validator import FeatureValidator
 from ...parameter import AnomalyParameters
 from ...parameter_validator import ParameterValidator
-from ...types import FloatArray, NumericArray
 from ..unit_normalizer import UnitNormalizer
 from .processor import PrototypeSimilarityProcessor
 

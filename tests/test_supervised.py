@@ -4,6 +4,7 @@ import unittest
 from typing import cast
 
 import numpy as np
+from array_type import BoolArray, FloatArray
 from numpy.typing import NDArray
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.exceptions import NotFittedError
@@ -16,7 +17,6 @@ from anomaly_detection.supervised import (
     SupervisedParameters,
     SupervisedProcessor,
 )
-from anomaly_detection.types import BoolArray, FloatArray
 
 from .data import SyntheticFeatures
 

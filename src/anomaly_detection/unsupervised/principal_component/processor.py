@@ -4,9 +4,9 @@ from dataclasses import dataclass, field
 from typing import override
 
 import numpy as np
+from array_type import FloatArray
 from sklearn.exceptions import NotFittedError
 
-from ...types import FloatArray
 from ..processor import UnsupervisedProcessor
 from ..training_folds import TrainingFolds
 from .principal_subspace import PrincipalSubspace

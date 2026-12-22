@@ -4,9 +4,9 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import FloatArray
 from sklearn.base import clone
 
-from ...types import FloatArray
 from ..processor import UnsupervisedProcessor
 from ..sample_scorer import SampleScorerLike
 from ..training_folds import TrainingFolds

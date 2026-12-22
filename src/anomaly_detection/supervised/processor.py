@@ -4,11 +4,11 @@ from dataclasses import dataclass, field
 from typing import cast, override
 
 import numpy as np
+from array_type import BoolArray, FloatArray, NumericArray
 from data_scaler import FeatureScaling, Scaler
 from sklearn.exceptions import NotFittedError
 
 from ..processor import AnomalyProcessor
-from ..types import BoolArray, FloatArray, NumericArray
 from .classifier import ClassifierLike
 
 

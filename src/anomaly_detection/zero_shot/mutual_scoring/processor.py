@@ -4,11 +4,11 @@ from dataclasses import dataclass
 from typing import Final, override
 
 import numpy as np
+from array_type import FloatArray, NumericArray
 from sklearn.neighbors import NearestNeighbors
 
 from ...neighbors_metric import NeighborsMetric
 from ...processor import AnomalyProcessor
-from ...types import FloatArray, NumericArray
 
 # Make the median and mean absolute deviations comparable to a normal standard deviation.
 MEDIAN_ABSOLUTE_DEVIATION_SCALE: Final[float] = 1.4826

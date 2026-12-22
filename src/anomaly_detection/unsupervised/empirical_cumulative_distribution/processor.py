@@ -4,10 +4,10 @@ from dataclasses import dataclass, field
 from typing import Literal, override
 
 import numpy as np
+from array_type import BoolArray, FloatArray
 from numpy.typing import NDArray
 from sklearn.exceptions import NotFittedError
 
-from ...types import BoolArray, FloatArray
 from ..processor import UnsupervisedProcessor
 
 

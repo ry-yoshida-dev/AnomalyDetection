@@ -4,9 +4,9 @@ from dataclasses import dataclass
 from typing import override
 
 import numpy as np
+from array_type import FloatArray, NumericArray
 
 from ...processor import AnomalyProcessor
-from ...types import FloatArray, NumericArray
 from ..unit_normalizer import UnitNormalizer
 
 

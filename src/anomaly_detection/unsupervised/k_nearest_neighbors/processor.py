@@ -3,9 +3,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import override
 
+from array_type import FloatArray
 from sklearn.neighbors import NearestNeighbors
 
-from ...types import FloatArray
 from ..processor import UnsupervisedProcessor
 
 

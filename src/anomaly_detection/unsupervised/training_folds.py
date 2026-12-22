@@ -3,9 +3,8 @@ from __future__ import annotations
 from typing import Final
 
 import numpy as np
+from array_type import BoolArray
 from numpy.typing import NDArray
-
-from ..types import BoolArray
 
 # Each model is fitted on four fifths of the samples, close to the final model.
 N_FOLDS: Final[int] = 5

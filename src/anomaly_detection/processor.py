@@ -2,8 +2,9 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 
+from array_type import BoolArray, FloatArray, NumericArray
+
 from .feature_validator import FeatureValidator
-from .types import BoolArray, FloatArray, NumericArray
 
 
 class AnomalyProcessor(ABC):
