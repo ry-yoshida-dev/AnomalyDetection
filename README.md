@@ -45,9 +45,7 @@ Decide without training, from embeddings of what normal and anomalous look like:
 ```python
 from anomaly_detection import PrototypeSimilarityParameters
 
-processor = PrototypeSimilarityParameters(
-    normal_prototypes=normal_text_embeddings,
-    anomalous_prototypes=anomalous_text_embeddings,
-).build_processor()
+processor = PrototypeSimilarityParameters().build_processor()
+processor.set_prototypes(normal_text_embeddings, anomalous_text_embeddings)
 is_anomalous = processor.predict(image_embeddings)
 ```

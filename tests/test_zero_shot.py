@@ -5,11 +5,13 @@ from typing import cast
 
 import numpy as np
 from numpy.typing import NDArray
+from sklearn.exceptions import NotFittedError
 
 from anomaly_detection import AnomalyProcessor, NeighborsMetric
 from anomaly_detection.algorithms.zero_shot import (
     MutualScoringParameters,
     PrototypeSimilarityParameters,
+    PrototypeSimilarityProcessor,
 )
 from anomaly_detection.algorithms.zero_shot.methods.prototype_similarity.unit_normalizer import (
     UnitNormalizer,
@@ -17,79 +19,88 @@ from anomaly_detection.algorithms.zero_shot.methods.prototype_similarity.unit_no
 
 from .data import SyntheticFeatures
 
-ORTHOGONAL_PROTOTYPES: PrototypeSimilarityParameters = PrototypeSimilarityParameters(
-    normal_prototypes=np.array([[1.0, 0.0]]),
-    anomalous_prototypes=np.array([[0.0, 1.0]]),
-)
 EUCLIDEAN_SCORING: MutualScoringParameters = MutualScoringParameters(
     metric=NeighborsMetric.EUCLIDEAN
 )
 
 
+def prototype_processor(
+    normal_prototypes: NDArray[np.float64],
+    anomalous_prototypes: NDArray[np.float64],
+    parameters: PrototypeSimilarityParameters | None = None,
+) -> PrototypeSimilarityProcessor:
+    processor: PrototypeSimilarityProcessor = (
+        parameters or PrototypeSimilarityParameters()
+    ).build_processor()
+    processor.set_prototypes(normal_prototypes, anomalous_prototypes)
+    return processor
+
+
+def orthogonal_processor() -> PrototypeSimilarityProcessor:
+    return prototype_processor(np.array([[1.0, 0.0]]), np.array([[0.0, 1.0]]))
+
+
 class TestPrototypeSimilarity(unittest.TestCase):
     def test_decides_by_the_closer_prototype_without_fitting(self) -> None:
         X: NDArray[np.float64] = np.array([[2.0, 0.1], [0.1, 3.0]])
-        decisions: NDArray[np.bool_] = ORTHOGONAL_PROTOTYPES.build_processor().predict(
-            X
-        )
+        decisions: NDArray[np.bool_] = orthogonal_processor().predict(X)
         self.assertEqual(decisions.tolist(), [False, True])
 
     def test_scores_are_probabilities_even_at_extreme_logits(self) -> None:
-        parameters: PrototypeSimilarityParameters = PrototypeSimilarityParameters(
-            normal_prototypes=np.array([[1.0, 0.0]]),
-            anomalous_prototypes=np.array([[0.0, 1.0]]),
-            temperature=1e-6,
+        processor: PrototypeSimilarityProcessor = prototype_processor(
+            np.array([[1.0, 0.0]]),
+            np.array([[0.0, 1.0]]),
+            PrototypeSimilarityParameters(temperature=1e-6),
         )
-        scores: NDArray[np.floating] = parameters.build_processor().score(
+        scores: NDArray[np.floating] = processor.score(
             np.array([[1.0, 0.0], [0.0, 1.0], [1.0, 1.0]])
         )
         self.assertEqual(scores.tolist(), [0.0, 1.0, 0.5])
 
     def test_merges_several_prototypes_by_direction(self) -> None:
-        parameters: PrototypeSimilarityParameters = PrototypeSimilarityParameters(
-            normal_prototypes=np.array([[100.0, 0.0], [0.0, 1.0]]),
-            anomalous_prototypes=np.array([[-1.0, -1.0]]),
+        processor: AnomalyProcessor = prototype_processor(
+            np.array([[100.0, 0.0], [0.0, 1.0]]), np.array([[-1.0, -1.0]])
         )
-        processor: AnomalyProcessor = parameters.build_processor()
         self.assertEqual(processor.predict(np.array([[1.0, 1.0]])).tolist(), [False])
         self.assertEqual(processor.predict(np.array([[-1.0, -1.0]])).tolist(), [True])
 
+    def test_requires_prototypes(self) -> None:
+        processor: PrototypeSimilarityProcessor = (
+            PrototypeSimilarityParameters().build_processor()
+        )
+        with self.assertRaises(NotFittedError):
+            _ = processor.score(np.ones((1, 2)))
+
+    def test_failed_prototypes_leave_the_processor_without_prototypes(self) -> None:
+        processor: PrototypeSimilarityProcessor = orthogonal_processor()
+        with self.assertRaises(ValueError):
+            processor.set_prototypes(np.ones((1, 2)), np.ones((1, 2)))
+        with self.assertRaises(NotFittedError):
+            _ = processor.score(np.ones((1, 2)))
+
     def test_rejects_mismatched_dimensions(self) -> None:
         with self.assertRaises(ValueError):
-            _ = PrototypeSimilarityParameters(
-                normal_prototypes=np.zeros((1, 2)) + 1.0,
-                anomalous_prototypes=np.zeros((1, 3)) + 1.0,
-            )
+            _ = prototype_processor(np.ones((1, 2)), np.ones((1, 3)))
         with self.assertRaises(ValueError):
-            _ = ORTHOGONAL_PROTOTYPES.build_processor().predict(np.ones((1, 3)))
+            _ = orthogonal_processor().predict(np.ones((1, 3)))
 
     def test_rejects_vectors_without_direction(self) -> None:
         with self.assertRaises(ValueError):
-            _ = PrototypeSimilarityParameters(
-                normal_prototypes=np.zeros((1, 2)),
-                anomalous_prototypes=np.ones((1, 2)),
+            _ = prototype_processor(np.zeros((1, 2)), np.ones((1, 2)))
+        with self.assertRaises(ValueError):
+            _ = prototype_processor(
+                np.array([[1.0, 0.0], [-1.0, 0.0]]), np.ones((1, 2))
             )
         with self.assertRaises(ValueError):
-            _ = PrototypeSimilarityParameters(
-                normal_prototypes=np.array([[1.0, 0.0], [-1.0, 0.0]]),
-                anomalous_prototypes=np.ones((1, 2)),
-            )
-        with self.assertRaises(ValueError):
-            _ = ORTHOGONAL_PROTOTYPES.build_processor().score(np.zeros((1, 2)))
+            _ = orthogonal_processor().score(np.zeros((1, 2)))
 
     def test_rejects_invalid_values(self) -> None:
-        normal: NDArray[np.float64] = np.array([[1.0, 0.0]])
-        anomalous: NDArray[np.float64] = np.array([[0.0, 1.0]])
         for temperature in (0.0, float("nan")):
             with self.subTest(temperature=temperature), self.assertRaises(ValueError):
-                _ = PrototypeSimilarityParameters(
-                    normal, anomalous, temperature=temperature
-                )
+                _ = PrototypeSimilarityParameters(temperature=temperature)
         for threshold in (0.0, 1.0, float("nan")):
             with self.subTest(threshold=threshold), self.assertRaises(ValueError):
-                _ = PrototypeSimilarityParameters(
-                    normal, anomalous, decision_threshold=threshold
-                )
+                _ = PrototypeSimilarityParameters(decision_threshold=threshold)
 
 
 class TestMutualScoring(unittest.TestCase):
@@ -125,7 +136,7 @@ class TestFeatureChecks(unittest.TestCase):
         X: NDArray[np.float64] = SyntheticFeatures.normal()
         X[0, 0] = np.nan
         cases: tuple[tuple[AnomalyProcessor, NDArray[np.float64]], ...] = (
-            (ORTHOGONAL_PROTOTYPES.build_processor(), np.ma.masked_invalid(X[:, :2])),
+            (orthogonal_processor(), np.ma.masked_invalid(X[:, :2])),
             (EUCLIDEAN_SCORING.build_processor(), np.ma.masked_invalid(X)),
         )
         for processor, masked in cases:
@@ -162,7 +173,7 @@ class TestUnitNormalizer(unittest.TestCase):
         X: NDArray[np.int32] = np.array(
             [[50_000, 40_000], [40_000, 50_000]], dtype=np.int32
         )
-        processor: AnomalyProcessor = ORTHOGONAL_PROTOTYPES.build_processor()
+        processor: AnomalyProcessor = orthogonal_processor()
         np.testing.assert_allclose(
             processor.score(X), processor.score(X.astype(np.float64))
         )
@@ -171,25 +182,17 @@ class TestUnitNormalizer(unittest.TestCase):
 class TestPrototypeDirections(unittest.TestCase):
     def test_rejects_prototypes_that_nearly_cancel_out(self) -> None:
         with self.assertRaises(ValueError):
-            _ = PrototypeSimilarityParameters(
-                normal_prototypes=np.array([[1.0, 0.0], [-1.0, 1e-9]]),
-                anomalous_prototypes=np.array([[0.0, 1.0]]),
+            _ = prototype_processor(
+                np.array([[1.0, 0.0], [-1.0, 1e-9]]), np.array([[0.0, 1.0]])
             )
 
     def test_rejects_prototypes_that_do_not_separate_the_kinds(self) -> None:
         with self.assertRaises(ValueError):
-            _ = PrototypeSimilarityParameters(
-                normal_prototypes=np.array([[1.0, 2.0]]),
-                anomalous_prototypes=np.array([[2.0, 4.0]]),
-            )
+            _ = prototype_processor(np.array([[1.0, 2.0]]), np.array([[2.0, 4.0]]))
 
     def test_rejects_an_infinite_temperature(self) -> None:
         with self.assertRaises(ValueError):
-            _ = PrototypeSimilarityParameters(
-                normal_prototypes=np.array([[1.0, 0.0]]),
-                anomalous_prototypes=np.array([[0.0, 1.0]]),
-                temperature=float("inf"),
-            )
+            _ = PrototypeSimilarityParameters(temperature=float("inf"))
 
 
 class TestMutualScoringSpread(unittest.TestCase):
