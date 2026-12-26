@@ -61,7 +61,6 @@ class HistGradientBoostingParameters(
             max_iter=self.max_iter,
             max_depth=self.max_depth,
             min_samples_leaf=self.min_samples_leaf,
-            random_state=self.random_state,
         )
         ParameterValidator.require_real_numbers(learning_rate=self.learning_rate)
         ParameterValidator.require_seeds(random_state=self.random_state)

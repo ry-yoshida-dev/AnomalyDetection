@@ -55,9 +55,7 @@ class GaussianMixtureParameters(
         """Validate the parameters."""
         super().__post_init__()
         ParameterValidator.require_integers(
-            n_components=self.n_components,
-            n_init=self.n_init,
-            random_state=self.random_state,
+            n_components=self.n_components, n_init=self.n_init
         )
         ParameterValidator.require_instances(
             CovarianceStructure, covariance=self.covariance

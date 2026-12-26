@@ -54,8 +54,6 @@ class RandomForestParameters(
             n_estimators=self.n_estimators,
             max_depth=self.max_depth,
             min_samples_leaf=self.min_samples_leaf,
-            n_jobs=self.n_jobs,
-            random_state=self.random_state,
         )
         ParameterValidator.require_job_counts(n_jobs=self.n_jobs)
         ParameterValidator.require_seeds(random_state=self.random_state)

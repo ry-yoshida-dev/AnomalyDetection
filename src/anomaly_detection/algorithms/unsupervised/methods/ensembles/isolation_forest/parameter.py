@@ -48,10 +48,7 @@ class IsolationForestParameters(
         """Validate the parameters."""
         super().__post_init__()
         ParameterValidator.require_integers(
-            n_estimators=self.n_estimators,
-            max_samples=self.max_samples,
-            n_jobs=self.n_jobs,
-            random_state=self.random_state,
+            n_estimators=self.n_estimators, max_samples=self.max_samples
         )
         ParameterValidator.require_job_counts(n_jobs=self.n_jobs)
         ParameterValidator.require_seeds(random_state=self.random_state)

@@ -46,9 +46,7 @@ class MutualScoringParameters(ZeroShotParameters, method=ZeroShotMethod.MUTUAL_S
 
     def __post_init__(self) -> None:
         """Validate the parameters."""
-        ParameterValidator.require_integers(
-            n_neighbors=self.n_neighbors, n_jobs=self.n_jobs
-        )
+        ParameterValidator.require_integers(n_neighbors=self.n_neighbors)
         ParameterValidator.require_real_numbers(
             deviation_threshold=self.deviation_threshold
         )

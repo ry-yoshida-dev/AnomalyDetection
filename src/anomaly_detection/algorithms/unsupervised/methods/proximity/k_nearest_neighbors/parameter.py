@@ -50,9 +50,7 @@ class KNearestNeighborsParameters(
     def __post_init__(self) -> None:
         """Validate the parameters."""
         super().__post_init__()
-        ParameterValidator.require_integers(
-            n_neighbors=self.n_neighbors, n_jobs=self.n_jobs
-        )
+        ParameterValidator.require_integers(n_neighbors=self.n_neighbors)
         ParameterValidator.require_instances(NeighborsMetric, metric=self.metric)
         ParameterValidator.require_instances(FeatureScaling, scaling=self.scaling)
         ParameterValidator.require_job_counts(n_jobs=self.n_jobs)
