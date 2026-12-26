@@ -1,3 +1,5 @@
+"""UnsupervisedProcessor: learns normality from unlabeled samples and sets the threshold from them."""
+
 from __future__ import annotations
 
 from abc import ABC, abstractmethod

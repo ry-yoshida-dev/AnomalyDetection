@@ -1,3 +1,5 @@
+"""UnsupervisedParameters: base class for parameters of unsupervised methods."""
+
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
@@ -41,6 +43,7 @@ class UnsupervisedParameters(AnomalyParameters, ABC):
     _types: ClassVar[dict[UnsupervisedMethod, type[UnsupervisedParameters]]] = {}
 
     def __init_subclass__(cls, *, method: UnsupervisedMethod) -> None:
+        """Register the subclass as the parameters of its method."""
         super().__init_subclass__()
         if method in UnsupervisedParameters._types:
             raise TypeError(f"{method.value} already has parameters")
@@ -65,6 +68,7 @@ class UnsupervisedParameters(AnomalyParameters, ABC):
         return UnsupervisedParameters._types[method]
 
     def __post_init__(self) -> None:
+        """Validate the parameters."""
         ParameterValidator.require_real_numbers(contamination=self.contamination)
         if not 0.0 < self.contamination < 1.0:
             raise ValueError(

@@ -1,3 +1,5 @@
+"""PercentileAveragingParameters: parameters for averaging the score percentiles of several methods."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -37,6 +39,7 @@ class PercentileAveragingParameters(
     members: dict[str, UnsupervisedMethodConfig]
 
     def __post_init__(self) -> None:
+        """Validate the parameters."""
         super().__post_init__()
         if not self.members:
             raise ValueError("members must not be empty")

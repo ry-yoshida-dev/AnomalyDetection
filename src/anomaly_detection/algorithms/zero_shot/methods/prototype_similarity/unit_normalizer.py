@@ -1,3 +1,5 @@
+"""UnitNormalizer: scales row vectors to unit length for cosine similarity."""
+
 from __future__ import annotations
 
 import numpy as np
@@ -5,9 +7,7 @@ from array_type import FloatArray, NumericArray
 
 
 class UnitNormalizer:
-    """
-    Scales row vectors to unit length for cosine similarity.
-    """
+    """Scales row vectors to unit length for cosine similarity."""
 
     @staticmethod
     def normalize(X: NumericArray) -> FloatArray:

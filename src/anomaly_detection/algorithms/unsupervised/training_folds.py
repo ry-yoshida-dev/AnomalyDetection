@@ -1,3 +1,5 @@
+"""TrainingFolds: splits training samples so each can be scored by a model fitted without it."""
+
 from __future__ import annotations
 
 from typing import Final

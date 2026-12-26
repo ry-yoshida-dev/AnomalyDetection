@@ -1,3 +1,5 @@
+"""SupervisedParameters: base class for parameters of supervised methods."""
+
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
@@ -44,6 +46,7 @@ class SupervisedParameters(AnomalyParameters, ABC):
     _types: ClassVar[dict[SupervisedMethod, type[SupervisedParameters]]] = {}
 
     def __init_subclass__(cls, *, method: SupervisedMethod) -> None:
+        """Register the subclass as the parameters of its method."""
         super().__init_subclass__()
         if method in SupervisedParameters._types:
             raise TypeError(f"{method.value} already has parameters")
@@ -68,6 +71,7 @@ class SupervisedParameters(AnomalyParameters, ABC):
         return SupervisedParameters._types[method]
 
     def __post_init__(self) -> None:
+        """Validate the parameters."""
         ParameterValidator.require_real_numbers(
             decision_threshold=self.decision_threshold
         )

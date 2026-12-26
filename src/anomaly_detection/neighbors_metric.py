@@ -1,3 +1,5 @@
+"""NeighborsMetric: distance metric for neighbor-based methods."""
+
 from enum import Enum
 
 from data_scaler import FeatureScaling, ScalingKind

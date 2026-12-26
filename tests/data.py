@@ -7,9 +7,7 @@ from numpy.typing import NDArray
 
 
 class SyntheticFeatures:
-    """
-    Normal samples around the origin and anomalous samples far from them.
-    """
+    """Normal samples around the origin and anomalous samples far from them."""
 
     @staticmethod
     def normal(n_samples: int = 200, seed: int = 0) -> NDArray[np.float64]:

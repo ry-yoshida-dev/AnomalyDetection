@@ -1,3 +1,5 @@
+"""PrototypeSimilarityProcessor: scores samples by their cosine similarity to reference embeddings."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field

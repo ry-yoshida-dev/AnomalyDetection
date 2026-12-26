@@ -1,3 +1,5 @@
+"""PrincipalComponentProcessor: scores samples by their squared distance from the principal subspace."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field

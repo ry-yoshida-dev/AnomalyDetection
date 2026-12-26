@@ -1,3 +1,5 @@
+"""LocalOutlierFactorProcessor: scores samples by their local density relative to their neighbors."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

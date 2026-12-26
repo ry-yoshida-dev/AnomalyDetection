@@ -1,3 +1,5 @@
+"""AnomalyProcessor: decides whether feature vectors are normal or anomalous."""
+
 from __future__ import annotations
 
 from abc import ABC, abstractmethod

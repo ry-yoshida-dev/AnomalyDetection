@@ -1,3 +1,5 @@
+"""EmpiricalCumulativeDistributionProcessor: scores samples by the improbability of their feature values' tails."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field

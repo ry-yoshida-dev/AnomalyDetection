@@ -1,3 +1,5 @@
+"""SampleScoringProcessor: wraps estimators that score any samples through ``score_samples``."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

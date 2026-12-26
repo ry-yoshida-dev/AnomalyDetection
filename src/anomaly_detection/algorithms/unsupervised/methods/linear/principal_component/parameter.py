@@ -1,3 +1,5 @@
+"""PrincipalComponentParameters: parameters for scoring by the reconstruction error from principal components."""
+
 from dataclasses import dataclass
 from typing import override
 
@@ -44,6 +46,7 @@ class PrincipalComponentParameters(
     scaling: FeatureScaling = FeatureScaling.STANDARD
 
     def __post_init__(self) -> None:
+        """Validate the parameters."""
         super().__post_init__()
         ParameterValidator.require_integers(n_components=self.n_components)
         ParameterValidator.require_real_numbers(

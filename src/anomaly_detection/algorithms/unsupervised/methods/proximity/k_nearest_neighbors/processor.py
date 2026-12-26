@@ -1,3 +1,5 @@
+"""KNearestNeighborsProcessor: scores samples by their mean distance to the nearest training samples."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

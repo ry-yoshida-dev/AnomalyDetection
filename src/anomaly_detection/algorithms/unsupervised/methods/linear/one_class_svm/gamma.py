@@ -1,3 +1,5 @@
+"""SVMGamma: rule that derives the kernel coefficient of a one-class SVM."""
+
 from enum import Enum
 
 

@@ -1,3 +1,5 @@
+"""Methods that learn normality from unlabeled, mostly normal samples and set their threshold from `contamination`."""
+
 from .method import UnsupervisedMethod
 from .method_config import UnsupervisedMethodConfig
 from .methods import (

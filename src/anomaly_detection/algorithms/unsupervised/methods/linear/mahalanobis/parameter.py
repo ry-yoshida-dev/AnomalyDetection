@@ -1,3 +1,5 @@
+"""MahalanobisParameters: parameters for scoring by the Mahalanobis distance from the training mean."""
+
 from dataclasses import dataclass
 from typing import override
 
@@ -34,6 +36,7 @@ class MahalanobisParameters(
     scaling: FeatureScaling = FeatureScaling.STANDARD
 
     def __post_init__(self) -> None:
+        """Validate the parameters."""
         super().__post_init__()
         ParameterValidator.require_instances(FeatureScaling, scaling=self.scaling)
 

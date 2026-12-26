@@ -1,3 +1,5 @@
+"""SupervisedMethod: supervised anomaly detection method."""
+
 from enum import Enum
 
 

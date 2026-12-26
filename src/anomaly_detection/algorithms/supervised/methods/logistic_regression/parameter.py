@@ -1,3 +1,5 @@
+"""LogisticRegressionParameters: parameters for scikit-learn's LogisticRegression."""
+
 from dataclasses import dataclass
 from typing import override
 
@@ -40,6 +42,7 @@ class LogisticRegressionParameters(
     scaling: FeatureScaling = FeatureScaling.STANDARD
 
     def __post_init__(self) -> None:
+        """Validate the parameters."""
         super().__post_init__()
         ParameterValidator.require_integers(max_iter=self.max_iter)
         ParameterValidator.require_real_numbers(C=self.C)

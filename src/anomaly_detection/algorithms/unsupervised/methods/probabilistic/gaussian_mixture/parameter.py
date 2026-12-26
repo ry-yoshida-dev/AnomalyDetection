@@ -1,3 +1,5 @@
+"""GaussianMixtureParameters: parameters for scoring by the negative log-likelihood of a Gaussian mixture."""
+
 from dataclasses import dataclass
 from typing import override
 
@@ -50,6 +52,7 @@ class GaussianMixtureParameters(
     scaling: FeatureScaling = FeatureScaling.STANDARD
 
     def __post_init__(self) -> None:
+        """Validate the parameters."""
         super().__post_init__()
         ParameterValidator.require_integers(
             n_components=self.n_components,

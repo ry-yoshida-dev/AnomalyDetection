@@ -1,3 +1,5 @@
+"""ParameterValidator: runtime checks that type annotations and range comparisons cannot express."""
+
 from __future__ import annotations
 
 from numbers import Integral, Real
@@ -6,9 +8,7 @@ from ..random_state import MAX_RANDOM_STATE
 
 
 class ParameterValidator:
-    """
-    Runtime checks that type annotations and range comparisons cannot express.
-    """
+    """Runtime checks that type annotations and range comparisons cannot express."""
 
     @staticmethod
     def require_integers(**values: object) -> None:

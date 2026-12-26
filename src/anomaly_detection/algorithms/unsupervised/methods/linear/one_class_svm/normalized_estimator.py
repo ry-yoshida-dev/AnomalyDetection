@@ -1,3 +1,5 @@
+"""NormalizedOneClassSVM: one-class SVM whose scores do not grow with the number of training samples."""
+
 from __future__ import annotations
 
 from typing import override

@@ -1,3 +1,5 @@
+"""EmpiricalCumulativeDistributionParameters: parameters for ECOD, scoring by tail probabilities of each feature."""
+
 from dataclasses import dataclass
 from typing import override
 

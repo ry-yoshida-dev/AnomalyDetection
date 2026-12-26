@@ -8,9 +8,7 @@ from array_type import FloatArray, NumericArray
 
 
 class SampleScorerLike(Protocol):
-    """
-    Structural type for outlier estimators whose higher scores mean more normal.
-    """
+    """Structural type for outlier estimators whose higher scores mean more normal."""
 
     def fit(self, X: NumericArray) -> object:
         """

@@ -1,3 +1,5 @@
+"""OneClassSVMParameters: parameters for scikit-learn's OneClassSVM."""
+
 import math
 from dataclasses import dataclass
 from typing import override
@@ -47,6 +49,7 @@ class OneClassSVMParameters(
     scaling: FeatureScaling = FeatureScaling.STANDARD
 
     def __post_init__(self) -> None:
+        """Validate the parameters."""
         super().__post_init__()
         ParameterValidator.require_real_numbers(nu=self.nu)
         ParameterValidator.require_instances(SVMKernel, kernel=self.kernel)

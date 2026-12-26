@@ -1,3 +1,5 @@
+"""Normal or anomalous decisions on feature vectors."""
+
 from data_scaler import FeatureScaling
 
 from .algorithms.supervised import (

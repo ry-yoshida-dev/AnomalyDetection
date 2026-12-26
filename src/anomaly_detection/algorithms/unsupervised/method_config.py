@@ -1,3 +1,5 @@
+"""UnsupervisedMethodConfig: an unsupervised method and its parameters, as written in a config section."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -35,10 +37,12 @@ class UnsupervisedMethodConfig:
     parameters: dict[str, object | None] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
+        """Validate the parameters."""
         _ = self.build_parameters()
 
     @override
     def __eq__(self, other: object) -> bool:
+        """Compare the parameters the configs build."""
         if not isinstance(other, UnsupervisedMethodConfig):
             return NotImplemented
         return self.build_parameters() == other.build_parameters()

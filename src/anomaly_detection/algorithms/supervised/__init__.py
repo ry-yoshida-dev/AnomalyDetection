@@ -1,3 +1,5 @@
+"""Anomaly detection as binary classification, for when anomalous samples are available."""
+
 from .classifier import ClassifierLike
 from .method import SupervisedMethod
 from .method_config import SupervisedMethodConfig

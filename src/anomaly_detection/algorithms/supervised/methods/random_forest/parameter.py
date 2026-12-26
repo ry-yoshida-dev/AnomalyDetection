@@ -1,3 +1,5 @@
+"""RandomForestParameters: parameters for scikit-learn's RandomForestClassifier."""
+
 from dataclasses import dataclass
 from typing import override
 
@@ -46,6 +48,7 @@ class RandomForestParameters(
     random_state: int | None = DEFAULT_RANDOM_STATE
 
     def __post_init__(self) -> None:
+        """Validate the parameters."""
         super().__post_init__()
         ParameterValidator.require_integers(
             n_estimators=self.n_estimators,

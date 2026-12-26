@@ -1,3 +1,5 @@
+"""MutualScoringParameters: parameters for scoring samples against the rest of their batch."""
+
 import math
 from dataclasses import dataclass
 from typing import override
@@ -42,6 +44,7 @@ class MutualScoringParameters(ZeroShotParameters, method=ZeroShotMethod.MUTUAL_S
     n_jobs: int | None = None
 
     def __post_init__(self) -> None:
+        """Validate the parameters."""
         ParameterValidator.require_integers(
             n_neighbors=self.n_neighbors, n_jobs=self.n_jobs
         )

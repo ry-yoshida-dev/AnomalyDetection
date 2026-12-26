@@ -1,3 +1,5 @@
+"""Unsupervised methods grouped by family, following the taxonomy of PyOD."""
+
 from .ensembles import (
     IsolationForestParameters,
     PercentileAveragingParameters,

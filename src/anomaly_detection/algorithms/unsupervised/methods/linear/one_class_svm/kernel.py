@@ -1,3 +1,5 @@
+"""SVMKernel: kernel function of a one-class SVM."""
+
 from enum import Enum
 
 

@@ -1,3 +1,5 @@
+"""AnomalyParameters: base class for anomaly detection parameters that build a processor."""
+
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
@@ -8,9 +10,7 @@ if TYPE_CHECKING:
 
 
 class AnomalyParameters(ABC):
-    """
-    Base class for anomaly detection parameters that build a processor.
-    """
+    """Base class for anomaly detection parameters that build a processor."""
 
     @abstractmethod
     def build_processor(self) -> AnomalyProcessor:

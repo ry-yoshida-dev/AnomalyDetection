@@ -1,3 +1,5 @@
+"""KNearestNeighborsParameters: parameters for scoring by the distance to the nearest training samples."""
+
 from dataclasses import dataclass
 from typing import override
 
@@ -46,6 +48,7 @@ class KNearestNeighborsParameters(
     n_jobs: int | None = None
 
     def __post_init__(self) -> None:
+        """Validate the parameters."""
         super().__post_init__()
         ParameterValidator.require_integers(
             n_neighbors=self.n_neighbors, n_jobs=self.n_jobs

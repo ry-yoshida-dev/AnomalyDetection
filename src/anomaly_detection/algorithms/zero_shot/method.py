@@ -1,3 +1,5 @@
+"""ZeroShotMethod: zero-shot anomaly detection method."""
+
 from enum import Enum
 
 

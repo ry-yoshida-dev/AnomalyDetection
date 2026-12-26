@@ -1,3 +1,5 @@
+"""MahalanobisProcessor: scores samples by their squared Mahalanobis distance from the training mean."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

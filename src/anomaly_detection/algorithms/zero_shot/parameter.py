@@ -1,3 +1,5 @@
+"""ZeroShotParameters: base class for parameters of zero-shot methods."""
+
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
@@ -26,6 +28,7 @@ class ZeroShotParameters(AnomalyParameters, ABC):
     _types: ClassVar[dict[ZeroShotMethod, type[ZeroShotParameters]]] = {}
 
     def __init_subclass__(cls, *, method: ZeroShotMethod) -> None:
+        """Register the subclass as the parameters of its method."""
         super().__init_subclass__()
         if method in ZeroShotParameters._types:
             raise TypeError(f"{method.value} already has parameters")

@@ -1,3 +1,5 @@
+"""FeatureValidator: runtime checks of feature matrices."""
+
 from __future__ import annotations
 
 from typing import cast

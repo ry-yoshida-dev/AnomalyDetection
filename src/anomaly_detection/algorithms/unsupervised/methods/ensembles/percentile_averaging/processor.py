@@ -1,3 +1,5 @@
+"""PercentileAveragingProcessor: averages the score percentiles of several unsupervised processors."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field

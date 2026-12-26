@@ -1,3 +1,5 @@
+"""PrototypeSimilarityParameters: parameters for comparing samples with reference embeddings."""
+
 from __future__ import annotations
 
 import math
@@ -40,6 +42,7 @@ class PrototypeSimilarityParameters(
     decision_threshold: float = 0.5
 
     def __post_init__(self) -> None:
+        """Validate the parameters."""
         ParameterValidator.require_real_numbers(
             temperature=self.temperature, decision_threshold=self.decision_threshold
         )

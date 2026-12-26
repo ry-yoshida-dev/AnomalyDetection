@@ -1,3 +1,5 @@
+"""MutualScoringProcessor: scores each sample against the other samples of the same batch."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

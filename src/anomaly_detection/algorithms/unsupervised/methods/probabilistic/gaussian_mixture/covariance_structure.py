@@ -1,3 +1,5 @@
+"""CovarianceStructure: covariance each component of a Gaussian mixture may have."""
+
 from enum import Enum
 
 

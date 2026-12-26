@@ -1,3 +1,5 @@
+"""PrincipalSubspace: the mean and leading principal components of a set of samples."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass
