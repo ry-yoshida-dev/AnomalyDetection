@@ -24,7 +24,8 @@ from .methods import (
 )
 from .parameter import UnsupervisedParameters
 from .processor import UnsupervisedProcessor
-from .processors import SampleScorerLike, SampleScoringProcessor
+from .sample_scorer import SampleScorerLike
+from .sample_scoring import SampleScoringProcessor
 
 __all__ = [
     "CovarianceStructure",

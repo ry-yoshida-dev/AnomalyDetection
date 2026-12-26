@@ -9,9 +9,9 @@ import numpy as np
 from array_type import FloatArray
 from sklearn.base import clone
 
-from ..processor import UnsupervisedProcessor
-from ..training_folds import TrainingFolds
-from .protocols import SampleScorerLike
+from .processor import UnsupervisedProcessor
+from .sample_scorer import SampleScorerLike
+from .training_folds import TrainingFolds
 
 
 @dataclass(eq=False)

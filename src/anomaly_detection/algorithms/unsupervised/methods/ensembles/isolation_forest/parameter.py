@@ -10,7 +10,7 @@ from sklearn.ensemble import IsolationForest
 from ......random_state import DEFAULT_RANDOM_STATE
 from ....method import UnsupervisedMethod
 from ....parameter import UnsupervisedParameters
-from ....processors import SampleScoringProcessor
+from ....sample_scoring import SampleScoringProcessor
 
 
 @dataclass(frozen=True)

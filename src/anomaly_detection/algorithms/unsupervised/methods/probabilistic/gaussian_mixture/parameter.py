@@ -10,7 +10,7 @@ from sklearn.mixture import GaussianMixture
 from ......random_state import DEFAULT_RANDOM_STATE
 from ....method import UnsupervisedMethod
 from ....parameter import UnsupervisedParameters
-from ....processors import SampleScoringProcessor
+from ....sample_scoring import SampleScoringProcessor
 from .covariance_structure import CovarianceStructure
 
 

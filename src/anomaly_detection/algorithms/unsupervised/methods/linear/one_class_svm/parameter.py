@@ -9,7 +9,7 @@ from parameter_validator import ParameterValidator
 
 from ....method import UnsupervisedMethod
 from ....parameter import UnsupervisedParameters
-from ....processors import SampleScoringProcessor
+from ....sample_scoring import SampleScoringProcessor
 from .gamma import SVMGamma
 from .kernel import SVMKernel
 from .normalized_estimator import NormalizedOneClassSVM
