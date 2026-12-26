@@ -9,16 +9,16 @@ from numpy.typing import NDArray
 from sklearn.exceptions import NotFittedError
 
 from anomaly_detection import FeatureScaling, NeighborsMetric
-from anomaly_detection.unsupervised import (
+from anomaly_detection.algorithms.unsupervised import (
     CovarianceStructure,
     EmpiricalCumulativeDistributionParameters,
-    EnsembleParameters,
     GaussianMixtureParameters,
     IsolationForestParameters,
     KNearestNeighborsParameters,
     LocalOutlierFactorParameters,
     MahalanobisParameters,
     OneClassSVMParameters,
+    PercentileAveragingParameters,
     PrincipalComponentParameters,
     SVMGamma,
     SVMKernel,
@@ -267,7 +267,7 @@ class TestEmpiricalCumulativeDistribution(unittest.TestCase):
         self.assertFalse(processor.predict(np.array([[1.0, 1.0]]))[0])
 
 
-class TestEnsemble(unittest.TestCase):
+class TestPercentileAveraging(unittest.TestCase):
     MEMBERS: tuple[UnsupervisedParameters, ...] = (
         IsolationForestParameters(),
         KNearestNeighborsParameters(),
@@ -275,7 +275,7 @@ class TestEnsemble(unittest.TestCase):
     )
 
     def test_detects_far_samples_and_follows_contamination(self) -> None:
-        processor: UnsupervisedProcessor = EnsembleParameters(
+        processor: UnsupervisedProcessor = PercentileAveragingParameters(
             members=self.MEMBERS, contamination=0.1
         ).build_processor()
         processor.fit(SyntheticFeatures.normal(n_samples=1000))
@@ -284,7 +284,7 @@ class TestEnsemble(unittest.TestCase):
         self.assertAlmostEqual(float(processor.predict(unseen).mean()), 0.1, delta=0.04)
 
     def test_scores_are_averaged_percentiles(self) -> None:
-        processor: UnsupervisedProcessor = EnsembleParameters(
+        processor: UnsupervisedProcessor = PercentileAveragingParameters(
             members=self.MEMBERS
         ).build_processor()
         processor.fit(SyntheticFeatures.normal())
@@ -297,7 +297,7 @@ class TestEnsemble(unittest.TestCase):
         np.testing.assert_allclose(scores[-10:], 1.0)
 
     def test_failed_member_fit_leaves_the_ensemble_unfitted(self) -> None:
-        processor: UnsupervisedProcessor = EnsembleParameters(
+        processor: UnsupervisedProcessor = PercentileAveragingParameters(
             members=(KNearestNeighborsParameters(n_neighbors=5),)
         ).build_processor()
         with self.assertRaises(ValueError):
@@ -307,16 +307,16 @@ class TestEnsemble(unittest.TestCase):
 
     def test_rejects_invalid_members(self) -> None:
         with self.assertRaises(ValueError):
-            _ = EnsembleParameters(members=())
+            _ = PercentileAveragingParameters(members=())
         with self.assertRaises(TypeError):
-            _ = EnsembleParameters(
+            _ = PercentileAveragingParameters(
                 members=cast(
                     tuple[UnsupervisedParameters, ...],
                     cast(object, [IsolationForestParameters()]),
                 )
             )
         with self.assertRaises(TypeError):
-            _ = EnsembleParameters(
+            _ = PercentileAveragingParameters(
                 members=cast(
                     tuple[UnsupervisedParameters, ...], cast(object, ("isolation",))
                 )

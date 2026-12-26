@@ -7,11 +7,13 @@ import numpy as np
 from numpy.typing import NDArray
 
 from anomaly_detection import AnomalyProcessor, NeighborsMetric
-from anomaly_detection.zero_shot import (
+from anomaly_detection.algorithms.zero_shot import (
     MutualScoringParameters,
     PrototypeSimilarityParameters,
 )
-from anomaly_detection.zero_shot.unit_normalizer import UnitNormalizer
+from anomaly_detection.algorithms.zero_shot.methods.prototype_similarity.unit_normalizer import (
+    UnitNormalizer,
+)
 
 from .data import SyntheticFeatures
 

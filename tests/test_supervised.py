@@ -10,7 +10,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.exceptions import NotFittedError
 
 from anomaly_detection import FeatureScaling
-from anomaly_detection.supervised import (
+from anomaly_detection.algorithms.supervised import (
     HistGradientBoostingParameters,
     LogisticRegressionParameters,
     RandomForestParameters,
