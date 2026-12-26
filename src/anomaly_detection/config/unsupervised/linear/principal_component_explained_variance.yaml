@@ -1,0 +1,6 @@
+method: PrincipalComponent
+parameters:
+  contamination: 0.01
+  n_components: null
+  explained_variance: 0.9
+  scaling: standard

@@ -1,0 +1,4 @@
+method: PrototypeSimilarity
+parameters:
+  temperature: 0.01
+  decision_threshold: 0.5

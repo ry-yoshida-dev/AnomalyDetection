@@ -7,12 +7,15 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 
 from .....random_state import DEFAULT_RANDOM_STATE
 from .....validators import ParameterValidator
+from ...method import SupervisedMethod
 from ...parameter import SupervisedParameters
 from ...processor import SupervisedProcessor
 
 
 @dataclass(frozen=True)
-class HistGradientBoostingParameters(SupervisedParameters):
+class HistGradientBoostingParameters(
+    SupervisedParameters, method=SupervisedMethod.HIST_GRADIENT_BOOSTING
+):
     """
     Parameters for scikit-learn's HistGradientBoostingClassifier.
 

@@ -1,0 +1,9 @@
+method: RandomForest
+parameters:
+  decision_threshold: 0.5
+  is_class_balanced: true
+  n_estimators: 100
+  max_depth: null
+  min_samples_leaf: 1
+  n_jobs: null
+  random_state: 114514

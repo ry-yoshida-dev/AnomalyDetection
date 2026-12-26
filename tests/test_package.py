@@ -20,7 +20,16 @@ class TestPackageLayout(unittest.TestCase):
             re.split(r"[\s<>=!~;\[@]", requirement, maxsplit=1)[0]
             for requirement in requirements
         }
-        self.assertEqual(names, {"array-type", "data-scaler", "numpy", "scikit-learn"})
+        self.assertEqual(
+            names,
+            {
+                "array-type",
+                "data-scaler",
+                "dataclass-initializer",
+                "numpy",
+                "scikit-learn",
+            },
+        )
 
     def test_exports_shared_options(self) -> None:
         self.assertEqual(anomaly_detection.FeatureScaling.NONE.value, "none")

@@ -1,0 +1,6 @@
+method: MutualScoring
+parameters:
+  n_neighbors: 5
+  metric: cosine
+  deviation_threshold: 3.5
+  n_jobs: null

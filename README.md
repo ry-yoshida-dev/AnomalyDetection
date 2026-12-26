@@ -2,9 +2,9 @@
 
 ## Overview
 
-AnomalyDetection (`anomaly_detection`) decides whether feature vectors are normal or anomalous. Parameter dataclasses validate their fields and build a processor, and every processor offers `score` (higher is more anomalous) and `predict` (`True` is anomalous). Choose the group by what is available before detection; every class is importable from `anomaly_detection`:
+AnomalyDetection (`anomaly_detection`) decides whether feature vectors are normal or anomalous. Parameter dataclasses validate their fields and build a processor, and a config section that names a method and its parameters builds them as well. Every processor offers `score` (higher is more anomalous) and `predict` (`True` is anomalous). Choose the group by what is available before detection; every class is importable from `anomaly_detection`:
 
-| Package | Available beforehand | Methods |
+| Group | Available beforehand | Methods |
 | --- | --- | --- |
 | [supervised](src/anomaly_detection/algorithms/supervised/README.md) | Normal and anomalous samples | Logistic regression, random forest, histogram gradient boosting, or any classifier with `fit` and `predict_proba` |
 | [unsupervised](src/anomaly_detection/algorithms/unsupervised/README.md) | Unlabeled, mostly normal samples | Isolation forest, local outlier factor, one-class SVM, Mahalanobis distance, k-nearest neighbors, principal component reconstruction error, ECOD, Gaussian mixture, and percentile averaging of them |
@@ -48,4 +48,20 @@ from anomaly_detection import PrototypeSimilarityParameters
 processor = PrototypeSimilarityParameters().build_processor()
 processor.set_prototypes(normal_text_embeddings, anomalous_text_embeddings)
 is_anomalous = processor.predict(image_embeddings)
+```
+
+Build any method from a Hydra config section that names it, starting from the [presets](src/anomaly_detection/config/README.md):
+
+```yaml
+detector:
+  method: IsolationForest
+  parameters:
+    contamination: 0.01
+```
+
+```python
+from anomaly_detection import UnsupervisedMethodConfig
+from dictconfig_handler import DictConfigHandler
+
+processor = DictConfigHandler(cfg).build_dataclass(UnsupervisedMethodConfig, "detector").build_processor()
 ```

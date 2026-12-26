@@ -1,0 +1,4 @@
+method: Mahalanobis
+parameters:
+  contamination: 0.01
+  scaling: standard

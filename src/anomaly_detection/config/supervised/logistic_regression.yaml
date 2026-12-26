@@ -1,0 +1,7 @@
+method: LogisticRegression
+parameters:
+  decision_threshold: 0.5
+  is_class_balanced: true
+  C: 1.0
+  max_iter: 100
+  scaling: standard

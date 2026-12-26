@@ -1,4 +1,6 @@
 from .classifier import ClassifierLike
+from .method import SupervisedMethod
+from .method_config import SupervisedMethodConfig
 from .methods import (
     HistGradientBoostingParameters,
     LogisticRegressionParameters,
@@ -12,6 +14,8 @@ __all__ = [
     "HistGradientBoostingParameters",
     "LogisticRegressionParameters",
     "RandomForestParameters",
+    "SupervisedMethod",
+    "SupervisedMethodConfig",
     "SupervisedParameters",
     "SupervisedProcessor",
 ]

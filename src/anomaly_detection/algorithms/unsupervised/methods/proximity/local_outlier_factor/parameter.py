@@ -6,12 +6,15 @@ from sklearn.neighbors import LocalOutlierFactor
 
 from ......neighbors_metric import NeighborsMetric
 from ......validators import ParameterValidator
+from ....method import UnsupervisedMethod
 from ....parameter import UnsupervisedParameters
 from .processor import LocalOutlierFactorProcessor
 
 
 @dataclass(frozen=True)
-class LocalOutlierFactorParameters(UnsupervisedParameters):
+class LocalOutlierFactorParameters(
+    UnsupervisedParameters, method=UnsupervisedMethod.LOCAL_OUTLIER_FACTOR
+):
     """
     Parameters for scikit-learn's LocalOutlierFactor in novelty mode.
 

@@ -4,13 +4,16 @@ import math
 from dataclasses import dataclass
 from typing import override
 
-from .....parameter import AnomalyParameters
 from .....validators import ParameterValidator
+from ...method import ZeroShotMethod
+from ...parameter import ZeroShotParameters
 from .processor import PrototypeSimilarityProcessor
 
 
 @dataclass(frozen=True)
-class PrototypeSimilarityParameters(AnomalyParameters):
+class PrototypeSimilarityParameters(
+    ZeroShotParameters, method=ZeroShotMethod.PROTOTYPE_SIMILARITY
+):
     """
     Parameters for comparing samples with reference embeddings.
 

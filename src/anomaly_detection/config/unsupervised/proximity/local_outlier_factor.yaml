@@ -1,0 +1,7 @@
+method: LocalOutlierFactor
+parameters:
+  contamination: 0.01
+  n_neighbors: 20
+  metric: euclidean
+  scaling: standard
+  n_jobs: null

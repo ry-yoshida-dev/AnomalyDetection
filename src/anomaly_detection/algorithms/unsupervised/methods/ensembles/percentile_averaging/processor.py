@@ -23,12 +23,12 @@ class PercentileAveragingProcessor(UnsupervisedProcessor):
 
     Attributes
     ----------
-    members : tuple[UnsupervisedProcessor, ...]
-        The unfitted member processors; each applies its own scaling, and their
+    members : dict[str, UnsupervisedProcessor]
+        The unfitted member processors by name; each applies its own scaling, and their
         thresholds are not used.
     """
 
-    members: tuple[UnsupervisedProcessor, ...]
+    members: dict[str, UnsupervisedProcessor]
     _sorted_member_scores: tuple[FloatArray, ...] | None = field(
         default=None, init=False, repr=False
     )
@@ -37,7 +37,7 @@ class PercentileAveragingProcessor(UnsupervisedProcessor):
     def _fit_scorer(self, X: FloatArray) -> FloatArray:
         self._sorted_member_scores = None
         member_scores: list[FloatArray] = [
-            member._fit_with_training_scores(X) for member in self.members
+            member._fit_with_training_scores(X) for member in self.members.values()
         ]
         sorted_member_scores: tuple[FloatArray, ...] = tuple(
             np.sort(scores) for scores in member_scores
@@ -52,7 +52,9 @@ class PercentileAveragingProcessor(UnsupervisedProcessor):
     def _score_scaled(self, X: FloatArray) -> FloatArray:
         if self._sorted_member_scores is None:
             raise NotFittedError("Processor is not fitted yet. Call fit() first.")
-        member_scores: list[FloatArray] = [member.score(X) for member in self.members]
+        member_scores: list[FloatArray] = [
+            member.score(X) for member in self.members.values()
+        ]
         return self._average_percentiles(member_scores, self._sorted_member_scores)
 
     @staticmethod

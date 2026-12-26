@@ -2,10 +2,11 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from typing import override
+from typing import ClassVar, override
 
 from ...parameter import AnomalyParameters
 from ...validators import ParameterValidator
+from .method import UnsupervisedMethod
 from .processor import UnsupervisedProcessor
 
 
@@ -14,8 +15,14 @@ class UnsupervisedParameters(AnomalyParameters, ABC):
     """
     Base class for parameters of unsupervised methods.
 
+    Each concrete subclass names its method in the class statement, such as
+    ``class XParameters(UnsupervisedParameters, method=UnsupervisedMethod.X)``, which registers
+    it so that the method's parameter type can be looked up.
+
     Attributes
     ----------
+    method : UnsupervisedMethod
+        The method these parameters configure.
     contamination : float
         The expected fraction of anomalous training samples, in (0, 1). With
         purely normal training samples, it approximates the false positive rate.
@@ -29,6 +36,33 @@ class UnsupervisedParameters(AnomalyParameters, ABC):
     """
 
     contamination: float = 0.01
+
+    method: ClassVar[UnsupervisedMethod]
+    _types: ClassVar[dict[UnsupervisedMethod, type[UnsupervisedParameters]]] = {}
+
+    def __init_subclass__(cls, *, method: UnsupervisedMethod) -> None:
+        super().__init_subclass__()
+        if method in UnsupervisedParameters._types:
+            raise TypeError(f"{method.value} already has parameters")
+        cls.method = method
+        UnsupervisedParameters._types[method] = cls
+
+    @staticmethod
+    def type_of(method: UnsupervisedMethod) -> type[UnsupervisedParameters]:
+        """
+        Get the parameter type of a method.
+
+        Parameters
+        ----------
+        method : UnsupervisedMethod
+            The method.
+
+        Returns
+        -------
+        type[UnsupervisedParameters]
+            The registered parameter type.
+        """
+        return UnsupervisedParameters._types[method]
 
     def __post_init__(self) -> None:
         ParameterValidator.require_real_numbers(contamination=self.contamination)

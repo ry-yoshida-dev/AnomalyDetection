@@ -1,0 +1,9 @@
+method: HistGradientBoosting
+parameters:
+  decision_threshold: 0.5
+  is_class_balanced: true
+  max_iter: 100
+  learning_rate: 0.1
+  max_depth: null
+  min_samples_leaf: 20
+  random_state: 114514

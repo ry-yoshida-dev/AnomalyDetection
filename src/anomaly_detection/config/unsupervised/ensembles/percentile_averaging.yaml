@@ -1,0 +1,27 @@
+# members has no default: these named methods are an example, each at its defaults.
+# Members ignore their own contamination; the top-level contamination sets the threshold.
+method: PercentileAveraging
+parameters:
+  contamination: 0.01
+  members:
+    isolation_forest:
+      method: IsolationForest
+      parameters:
+        contamination: 0.01
+        n_estimators: 100
+        max_samples: null
+        n_jobs: null
+        random_state: 114514
+    k_nearest_neighbors:
+      method: KNearestNeighbors
+      parameters:
+        contamination: 0.01
+        n_neighbors: 5
+        metric: euclidean
+        scaling: standard
+        n_jobs: null
+    mahalanobis:
+      method: Mahalanobis
+      parameters:
+        contamination: 0.01
+        scaling: standard

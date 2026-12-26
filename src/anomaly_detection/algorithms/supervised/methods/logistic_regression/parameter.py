@@ -5,12 +5,15 @@ from data_scaler import FeatureScaling
 from sklearn.linear_model import LogisticRegression
 
 from .....validators import ParameterValidator
+from ...method import SupervisedMethod
 from ...parameter import SupervisedParameters
 from ...processor import SupervisedProcessor
 
 
 @dataclass(frozen=True)
-class LogisticRegressionParameters(SupervisedParameters):
+class LogisticRegressionParameters(
+    SupervisedParameters, method=SupervisedMethod.LOGISTIC_REGRESSION
+):
     """
     Parameters for scikit-learn's LogisticRegression.
 

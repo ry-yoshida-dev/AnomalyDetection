@@ -4,12 +4,15 @@ from typing import override
 from data_scaler import FeatureScaling
 
 from ......validators import ParameterValidator
+from ....method import UnsupervisedMethod
 from ....parameter import UnsupervisedParameters
 from .processor import PrincipalComponentProcessor
 
 
 @dataclass(frozen=True)
-class PrincipalComponentParameters(UnsupervisedParameters):
+class PrincipalComponentParameters(
+    UnsupervisedParameters, method=UnsupervisedMethod.PRINCIPAL_COMPONENT
+):
     """
     Parameters for scoring by the reconstruction error from principal components.
 

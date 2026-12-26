@@ -3,12 +3,15 @@ from typing import override
 
 from data_scaler import FeatureScaling
 
+from ....method import UnsupervisedMethod
 from ....parameter import UnsupervisedParameters
 from .processor import EmpiricalCumulativeDistributionProcessor
 
 
 @dataclass(frozen=True)
-class EmpiricalCumulativeDistributionParameters(UnsupervisedParameters):
+class EmpiricalCumulativeDistributionParameters(
+    UnsupervisedParameters, method=UnsupervisedMethod.EMPIRICAL_CUMULATIVE_DISTRIBUTION
+):
     """
     Parameters for ECOD, scoring by tail probabilities of each feature.
 

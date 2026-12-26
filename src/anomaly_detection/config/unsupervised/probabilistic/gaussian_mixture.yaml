@@ -1,0 +1,8 @@
+method: GaussianMixture
+parameters:
+  contamination: 0.01
+  n_components: 2
+  covariance: full
+  n_init: 1
+  random_state: 114514
+  scaling: standard

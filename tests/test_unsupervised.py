@@ -22,6 +22,8 @@ from anomaly_detection.algorithms.unsupervised import (
     PrincipalComponentParameters,
     SVMGamma,
     SVMKernel,
+    UnsupervisedMethod,
+    UnsupervisedMethodConfig,
     UnsupervisedParameters,
     UnsupervisedProcessor,
 )
@@ -268,11 +270,15 @@ class TestEmpiricalCumulativeDistribution(unittest.TestCase):
 
 
 class TestPercentileAveraging(unittest.TestCase):
-    MEMBERS: tuple[UnsupervisedParameters, ...] = (
-        IsolationForestParameters(),
-        KNearestNeighborsParameters(),
-        MahalanobisParameters(),
-    )
+    MEMBERS: dict[str, UnsupervisedMethodConfig] = {
+        "isolation_forest": UnsupervisedMethodConfig(
+            UnsupervisedMethod.ISOLATION_FOREST
+        ),
+        "k_nearest_neighbors": UnsupervisedMethodConfig(
+            UnsupervisedMethod.K_NEAREST_NEIGHBORS
+        ),
+        "mahalanobis": UnsupervisedMethodConfig(UnsupervisedMethod.MAHALANOBIS),
+    }
 
     def test_detects_far_samples_and_follows_contamination(self) -> None:
         processor: UnsupervisedProcessor = PercentileAveragingParameters(
@@ -298,7 +304,11 @@ class TestPercentileAveraging(unittest.TestCase):
 
     def test_failed_member_fit_leaves_the_ensemble_unfitted(self) -> None:
         processor: UnsupervisedProcessor = PercentileAveragingParameters(
-            members=(KNearestNeighborsParameters(n_neighbors=5),)
+            members={
+                "k_nearest_neighbors": UnsupervisedMethodConfig(
+                    UnsupervisedMethod.K_NEAREST_NEIGHBORS, {"n_neighbors": 5}
+                )
+            }
         ).build_processor()
         with self.assertRaises(ValueError):
             processor.fit(SyntheticFeatures.normal(n_samples=3))
@@ -307,20 +317,20 @@ class TestPercentileAveraging(unittest.TestCase):
 
     def test_rejects_invalid_members(self) -> None:
         with self.assertRaises(ValueError):
-            _ = PercentileAveragingParameters(members=())
-        with self.assertRaises(TypeError):
-            _ = PercentileAveragingParameters(
-                members=cast(
-                    tuple[UnsupervisedParameters, ...],
-                    cast(object, [IsolationForestParameters()]),
-                )
-            )
-        with self.assertRaises(TypeError):
-            _ = PercentileAveragingParameters(
-                members=cast(
-                    tuple[UnsupervisedParameters, ...], cast(object, ("isolation",))
-                )
-            )
+            _ = PercentileAveragingParameters(members={})
+        with self.assertRaises(ValueError):
+            _ = PercentileAveragingParameters(members={"": self.MEMBERS["mahalanobis"]})
+
+    def test_members_may_be_averaged_themselves(self) -> None:
+        nested: UnsupervisedMethodConfig = UnsupervisedMethodConfig(
+            UnsupervisedMethod.PERCENTILE_AVERAGING,
+            {"members": {"mahalanobis": {"method": "Mahalanobis"}}},
+        )
+        processor: UnsupervisedProcessor = PercentileAveragingParameters(
+            members={"nested": nested, **self.MEMBERS}
+        ).build_processor()
+        processor.fit(SyntheticFeatures.normal())
+        self.assertTrue(processor.predict(SyntheticFeatures.anomalous()).all())
 
 
 class TestGaussianMixture(unittest.TestCase):

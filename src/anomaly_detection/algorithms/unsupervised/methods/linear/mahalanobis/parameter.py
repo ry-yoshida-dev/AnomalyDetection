@@ -5,12 +5,15 @@ from data_scaler import FeatureScaling
 from sklearn.covariance import LedoitWolf
 
 from ......validators import ParameterValidator
+from ....method import UnsupervisedMethod
 from ....parameter import UnsupervisedParameters
 from .processor import MahalanobisProcessor
 
 
 @dataclass(frozen=True)
-class MahalanobisParameters(UnsupervisedParameters):
+class MahalanobisParameters(
+    UnsupervisedParameters, method=UnsupervisedMethod.MAHALANOBIS
+):
     """
     Parameters for scoring by the Mahalanobis distance from the training mean.
 

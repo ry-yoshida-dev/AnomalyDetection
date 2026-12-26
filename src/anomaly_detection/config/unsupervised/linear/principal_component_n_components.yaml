@@ -1,0 +1,7 @@
+# n_components has no default: 1 is an example. explained_variance is unused while n_components is set.
+method: PrincipalComponent
+parameters:
+  contamination: 0.01
+  n_components: 1
+  explained_variance: 0.9
+  scaling: standard

@@ -1,0 +1,7 @@
+method: KNearestNeighbors
+parameters:
+  contamination: 0.01
+  n_neighbors: 5
+  metric: euclidean
+  scaling: standard
+  n_jobs: null

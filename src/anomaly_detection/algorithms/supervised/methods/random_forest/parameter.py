@@ -6,12 +6,15 @@ from sklearn.ensemble import RandomForestClassifier
 
 from .....random_state import DEFAULT_RANDOM_STATE
 from .....validators import ParameterValidator
+from ...method import SupervisedMethod
 from ...parameter import SupervisedParameters
 from ...processor import SupervisedProcessor
 
 
 @dataclass(frozen=True)
-class RandomForestParameters(SupervisedParameters):
+class RandomForestParameters(
+    SupervisedParameters, method=SupervisedMethod.RANDOM_FOREST
+):
     """
     Parameters for scikit-learn's RandomForestClassifier.
 

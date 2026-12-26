@@ -6,12 +6,15 @@ from sklearn.ensemble import IsolationForest
 
 from ......random_state import DEFAULT_RANDOM_STATE
 from ......validators import ParameterValidator
+from ....method import UnsupervisedMethod
 from ....parameter import UnsupervisedParameters
 from ....processors import SampleScoringProcessor
 
 
 @dataclass(frozen=True)
-class IsolationForestParameters(UnsupervisedParameters):
+class IsolationForestParameters(
+    UnsupervisedParameters, method=UnsupervisedMethod.ISOLATION_FOREST
+):
     """
     Parameters for scikit-learn's IsolationForest.
 

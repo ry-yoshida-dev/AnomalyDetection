@@ -5,6 +5,7 @@ from typing import override
 from data_scaler import FeatureScaling
 
 from ......validators import ParameterValidator
+from ....method import UnsupervisedMethod
 from ....parameter import UnsupervisedParameters
 from ....processors import SampleScoringProcessor
 from .gamma import SVMGamma
@@ -13,7 +14,9 @@ from .normalized_estimator import NormalizedOneClassSVM
 
 
 @dataclass(frozen=True)
-class OneClassSVMParameters(UnsupervisedParameters):
+class OneClassSVMParameters(
+    UnsupervisedParameters, method=UnsupervisedMethod.ONE_CLASS_SVM
+):
     """
     Parameters for scikit-learn's OneClassSVM.
 

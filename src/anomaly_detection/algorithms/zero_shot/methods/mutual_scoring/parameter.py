@@ -3,13 +3,14 @@ from dataclasses import dataclass
 from typing import override
 
 from .....neighbors_metric import NeighborsMetric
-from .....parameter import AnomalyParameters
 from .....validators import ParameterValidator
+from ...method import ZeroShotMethod
+from ...parameter import ZeroShotParameters
 from .processor import MutualScoringProcessor
 
 
 @dataclass(frozen=True)
-class MutualScoringParameters(AnomalyParameters):
+class MutualScoringParameters(ZeroShotParameters, method=ZeroShotMethod.MUTUAL_SCORING):
     """
     Parameters for scoring samples against the rest of their batch.
 

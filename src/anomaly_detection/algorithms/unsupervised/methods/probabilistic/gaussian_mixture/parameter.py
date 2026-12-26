@@ -6,13 +6,16 @@ from sklearn.mixture import GaussianMixture
 
 from ......random_state import DEFAULT_RANDOM_STATE
 from ......validators import ParameterValidator
+from ....method import UnsupervisedMethod
 from ....parameter import UnsupervisedParameters
 from ....processors import SampleScoringProcessor
 from .covariance_structure import CovarianceStructure
 
 
 @dataclass(frozen=True)
-class GaussianMixtureParameters(UnsupervisedParameters):
+class GaussianMixtureParameters(
+    UnsupervisedParameters, method=UnsupervisedMethod.GAUSSIAN_MIXTURE
+):
     """
     Parameters for scoring by the negative log-likelihood of a Gaussian mixture.
 

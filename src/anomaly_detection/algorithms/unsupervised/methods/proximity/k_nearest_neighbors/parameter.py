@@ -6,12 +6,15 @@ from sklearn.neighbors import NearestNeighbors
 
 from ......neighbors_metric import NeighborsMetric
 from ......validators import ParameterValidator
+from ....method import UnsupervisedMethod
 from ....parameter import UnsupervisedParameters
 from .processor import KNearestNeighborsProcessor
 
 
 @dataclass(frozen=True)
-class KNearestNeighborsParameters(UnsupervisedParameters):
+class KNearestNeighborsParameters(
+    UnsupervisedParameters, method=UnsupervisedMethod.K_NEAREST_NEIGHBORS
+):
     """
     Parameters for scoring by the distance to the nearest training samples.
 

@@ -1,3 +1,5 @@
+from .method import UnsupervisedMethod
+from .method_config import UnsupervisedMethodConfig
 from .methods import (
     CovarianceStructure,
     EmpiricalCumulativeDistributionParameters,
@@ -43,6 +45,8 @@ __all__ = [
     "SVMKernel",
     "SampleScorerLike",
     "SampleScoringProcessor",
+    "UnsupervisedMethod",
+    "UnsupervisedMethodConfig",
     "UnsupervisedParameters",
     "UnsupervisedProcessor",
 ]

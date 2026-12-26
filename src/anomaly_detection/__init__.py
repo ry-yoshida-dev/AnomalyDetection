@@ -5,6 +5,8 @@ from .algorithms.supervised import (
     HistGradientBoostingParameters,
     LogisticRegressionParameters,
     RandomForestParameters,
+    SupervisedMethod,
+    SupervisedMethodConfig,
     SupervisedParameters,
     SupervisedProcessor,
 )
@@ -29,6 +31,8 @@ from .algorithms.unsupervised import (
     SampleScoringProcessor,
     SVMGamma,
     SVMKernel,
+    UnsupervisedMethod,
+    UnsupervisedMethodConfig,
     UnsupervisedParameters,
     UnsupervisedProcessor,
 )
@@ -37,6 +41,9 @@ from .algorithms.zero_shot import (
     MutualScoringProcessor,
     PrototypeSimilarityParameters,
     PrototypeSimilarityProcessor,
+    ZeroShotMethod,
+    ZeroShotMethodConfig,
+    ZeroShotParameters,
 )
 from .neighbors_metric import NeighborsMetric
 from .parameter import AnomalyParameters
@@ -75,8 +82,15 @@ __all__ = [
     "SVMKernel",
     "SampleScorerLike",
     "SampleScoringProcessor",
+    "SupervisedMethod",
+    "SupervisedMethodConfig",
     "SupervisedParameters",
     "SupervisedProcessor",
+    "UnsupervisedMethod",
+    "UnsupervisedMethodConfig",
     "UnsupervisedParameters",
     "UnsupervisedProcessor",
+    "ZeroShotMethod",
+    "ZeroShotMethodConfig",
+    "ZeroShotParameters",
 ]

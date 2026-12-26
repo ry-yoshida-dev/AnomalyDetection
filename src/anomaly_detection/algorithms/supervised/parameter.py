@@ -2,10 +2,11 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from typing import override
+from typing import ClassVar, override
 
 from ...parameter import AnomalyParameters
 from ...validators import ParameterValidator
+from .method import SupervisedMethod
 from .processor import SupervisedProcessor
 
 
@@ -14,8 +15,14 @@ class SupervisedParameters(AnomalyParameters, ABC):
     """
     Base class for parameters of supervised methods.
 
+    Each concrete subclass names its method in the class statement, such as
+    ``class XParameters(SupervisedParameters, method=SupervisedMethod.X)``, which registers
+    it so that the method's parameter type can be looked up.
+
     Attributes
     ----------
+    method : SupervisedMethod
+        The method these parameters configure.
     decision_threshold : float
         The anomaly probability above which a sample is anomalous, in (0, 1).
     is_class_balanced : bool
@@ -32,6 +39,33 @@ class SupervisedParameters(AnomalyParameters, ABC):
 
     decision_threshold: float = 0.5
     is_class_balanced: bool = True
+
+    method: ClassVar[SupervisedMethod]
+    _types: ClassVar[dict[SupervisedMethod, type[SupervisedParameters]]] = {}
+
+    def __init_subclass__(cls, *, method: SupervisedMethod) -> None:
+        super().__init_subclass__()
+        if method in SupervisedParameters._types:
+            raise TypeError(f"{method.value} already has parameters")
+        cls.method = method
+        SupervisedParameters._types[method] = cls
+
+    @staticmethod
+    def type_of(method: SupervisedMethod) -> type[SupervisedParameters]:
+        """
+        Get the parameter type of a method.
+
+        Parameters
+        ----------
+        method : SupervisedMethod
+            The method.
+
+        Returns
+        -------
+        type[SupervisedParameters]
+            The registered parameter type.
+        """
+        return SupervisedParameters._types[method]
 
     def __post_init__(self) -> None:
         ParameterValidator.require_real_numbers(
