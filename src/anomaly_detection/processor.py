@@ -6,7 +6,7 @@ from abc import ABC, abstractmethod
 
 from array_type import BoolArray, FloatArray, NumericArray
 
-from .validators import FeatureValidator
+from .feature_validator import FeatureValidator
 
 
 class AnomalyProcessor(ABC):

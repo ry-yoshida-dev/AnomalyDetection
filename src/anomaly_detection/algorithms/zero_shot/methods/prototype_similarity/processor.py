@@ -9,8 +9,8 @@ import numpy as np
 from array_type import FloatArray, NumericArray
 from sklearn.exceptions import NotFittedError
 
+from .....feature_validator import FeatureValidator
 from .....processor import AnomalyProcessor
-from .....validators import FeatureValidator
 from .unit_normalizer import UnitNormalizer
 
 # Directions closer than this, in the length of their unit-vector difference or

@@ -47,6 +47,7 @@ from .algorithms.zero_shot import (
     ZeroShotMethodConfig,
     ZeroShotParameters,
 )
+from .feature_validator import FeatureValidator
 from .neighbors_metric import NeighborsMetric
 from .parameter import AnomalyParameters
 from .processor import AnomalyProcessor
@@ -59,6 +60,7 @@ __all__ = [
     "EmpiricalCumulativeDistributionParameters",
     "EmpiricalCumulativeDistributionProcessor",
     "FeatureScaling",
+    "FeatureValidator",
     "GaussianMixtureParameters",
     "HistGradientBoostingParameters",
     "IsolationForestParameters",

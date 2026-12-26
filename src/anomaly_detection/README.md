@@ -12,6 +12,6 @@ Normal or anomalous decisions on feature vectors: the shared base classes and ty
 | [processor.py](./processor.py) | `AnomalyProcessor`, the abstract base class implementing `score` and `predict`. |
 | [neighbors_metric.py](./neighbors_metric.py) | `NeighborsMetric` enum of distance metrics shared by neighbor-based methods, with the feature scalings each allows. |
 | [random_state.py](./random_state.py) | The default seed of every method that draws random numbers. |
-| [validators/](./validators/README.md) | Runtime checks of feature matrices. |
+| [feature_validator.py](./feature_validator.py) | `FeatureValidator`, runtime checks of feature matrices matching those of DataScaler, used by the base processor and for prototypes. |
 | [algorithms/](./algorithms/README.md) | Supervised, unsupervised, and zero-shot algorithms. |
 | [config/](./config/README.md) | YAML presets of every method, one folder per algorithm group. |

@@ -10,7 +10,7 @@ import numpy as np
 from array_type import NumericArray
 
 import anomaly_detection
-from anomaly_detection.validators import FeatureValidator
+from anomaly_detection import FeatureValidator
 
 
 class TestPackageLayout(unittest.TestCase):
