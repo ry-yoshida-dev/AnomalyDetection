@@ -4,9 +4,9 @@ from dataclasses import dataclass
 from typing import override
 
 from data_scaler import FeatureScaling
+from parameter_validator import ParameterValidator
 from sklearn.linear_model import LogisticRegression
 
-from .....validators import ParameterValidator
 from ...method import SupervisedMethod
 from ...parameter import SupervisedParameters
 from ...processor import SupervisedProcessor

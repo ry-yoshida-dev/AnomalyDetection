@@ -4,10 +4,10 @@ from dataclasses import dataclass
 from typing import override
 
 from data_scaler import FeatureScaling
+from parameter_validator import ParameterValidator
 from sklearn.neighbors import LocalOutlierFactor
 
 from ......neighbors_metric import NeighborsMetric
-from ......validators import ParameterValidator
 from ....method import UnsupervisedMethod
 from ....parameter import UnsupervisedParameters
 from .processor import LocalOutlierFactorProcessor
@@ -55,7 +55,7 @@ class LocalOutlierFactorParameters(
         )
         ParameterValidator.require_instances(NeighborsMetric, metric=self.metric)
         ParameterValidator.require_instances(FeatureScaling, scaling=self.scaling)
-        ParameterValidator.require_job_count(self.n_jobs)
+        ParameterValidator.require_job_counts(n_jobs=self.n_jobs)
         if self.n_neighbors <= 0:
             raise ValueError(
                 f"n_neighbors must be greater than 0, got {self.n_neighbors}"

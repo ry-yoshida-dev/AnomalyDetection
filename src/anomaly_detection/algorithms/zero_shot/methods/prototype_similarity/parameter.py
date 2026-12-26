@@ -6,7 +6,8 @@ import math
 from dataclasses import dataclass
 from typing import override
 
-from .....validators import ParameterValidator
+from parameter_validator import ParameterValidator
+
 from ...method import ZeroShotMethod
 from ...parameter import ZeroShotParameters
 from .processor import PrototypeSimilarityProcessor

@@ -6,8 +6,9 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import ClassVar, override
 
+from parameter_validator import ParameterValidator
+
 from ...parameter import AnomalyParameters
-from ...validators import ParameterValidator
 from .method import UnsupervisedMethod
 from .processor import UnsupervisedProcessor
 

@@ -27,6 +27,7 @@ class TestPackageLayout(unittest.TestCase):
                 "data-scaler",
                 "dataclass-initializer",
                 "numpy",
+                "parameter-validator",
                 "scikit-learn",
             },
         )

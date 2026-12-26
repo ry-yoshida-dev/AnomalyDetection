@@ -22,13 +22,14 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 dependencies = [
+    # Newer Python versions raise the floors to the first releases with wheels for them.
     "array-type @ git+https://github.com/ry-yoshida-dev/ArrayType.git@9000dfb88da405c2bff976895afdfff6a76096b4",
     "data-scaler @ git+https://github.com/ry-yoshida-dev/DataScaler.git@fff3316a8cb5ddc689a5194f7183688f787da7c7",
     "dataclass-initializer @ git+https://github.com/ry-yoshida-dev/DataclassInitializer.git@2d80f056935ae545f61230bdefd7dbf47382bf65",
-    # Newer Python versions raise the floors to the first releases with wheels for them.
     "numpy>=2.2; python_version < '3.14'",
     "numpy>=2.3.2; python_version == '3.14'",
     "numpy>=2.5.2; python_version >= '3.15'",
+    "parameter-validator @ git+https://github.com/ry-yoshida-dev/ParameterValidator.git@21143f0b95d4d01dd8096bd77833de6ef384c52d",
     "scikit-learn>=1.8; python_version < '3.15'",
     "scikit-learn>=1.9.1; python_version >= '3.15'",
 ]

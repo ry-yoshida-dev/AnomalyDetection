@@ -6,8 +6,9 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import ClassVar, override
 
+from parameter_validator import ParameterValidator
+
 from ...parameter import AnomalyParameters
-from ...validators import ParameterValidator
 from .method import SupervisedMethod
 from .processor import SupervisedProcessor
 
@@ -75,9 +76,7 @@ class SupervisedParameters(AnomalyParameters, ABC):
         ParameterValidator.require_real_numbers(
             decision_threshold=self.decision_threshold
         )
-        ParameterValidator.require_instances(
-            bool, is_class_balanced=self.is_class_balanced
-        )
+        ParameterValidator.require_booleans(is_class_balanced=self.is_class_balanced)
         if not 0.0 < self.decision_threshold < 1.0:
             raise ValueError(
                 f"decision_threshold must be in (0, 1), got {self.decision_threshold}"

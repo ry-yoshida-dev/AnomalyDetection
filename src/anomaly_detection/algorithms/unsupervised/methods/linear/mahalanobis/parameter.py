@@ -4,9 +4,9 @@ from dataclasses import dataclass
 from typing import override
 
 from data_scaler import FeatureScaling
+from parameter_validator import ParameterValidator
 from sklearn.covariance import LedoitWolf
 
-from ......validators import ParameterValidator
 from ....method import UnsupervisedMethod
 from ....parameter import UnsupervisedParameters
 from .processor import MahalanobisProcessor

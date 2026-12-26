@@ -4,10 +4,10 @@ from dataclasses import dataclass
 from typing import override
 
 from data_scaler import FeatureScaling
+from parameter_validator import ParameterValidator
 from sklearn.ensemble import IsolationForest
 
 from ......random_state import DEFAULT_RANDOM_STATE
-from ......validators import ParameterValidator
 from ....method import UnsupervisedMethod
 from ....parameter import UnsupervisedParameters
 from ....processors import SampleScoringProcessor
@@ -53,8 +53,8 @@ class IsolationForestParameters(
             n_jobs=self.n_jobs,
             random_state=self.random_state,
         )
-        ParameterValidator.require_job_count(self.n_jobs)
-        ParameterValidator.require_random_state(self.random_state)
+        ParameterValidator.require_job_counts(n_jobs=self.n_jobs)
+        ParameterValidator.require_seeds(random_state=self.random_state)
         if self.n_estimators <= 0:
             raise ValueError("n_estimators must be greater than 0")
         if self.max_samples is not None and self.max_samples <= 0:

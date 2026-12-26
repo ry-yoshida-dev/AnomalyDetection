@@ -5,10 +5,10 @@ from dataclasses import dataclass
 from typing import override
 
 from data_scaler import FeatureScaling
+from parameter_validator import ParameterValidator
 from sklearn.ensemble import HistGradientBoostingClassifier
 
 from .....random_state import DEFAULT_RANDOM_STATE
-from .....validators import ParameterValidator
 from ...method import SupervisedMethod
 from ...parameter import SupervisedParameters
 from ...processor import SupervisedProcessor
@@ -64,7 +64,7 @@ class HistGradientBoostingParameters(
             random_state=self.random_state,
         )
         ParameterValidator.require_real_numbers(learning_rate=self.learning_rate)
-        ParameterValidator.require_random_state(self.random_state)
+        ParameterValidator.require_seeds(random_state=self.random_state)
         if self.max_iter <= 0:
             raise ValueError("max_iter must be greater than 0")
         if not 0.0 < self.learning_rate < math.inf:

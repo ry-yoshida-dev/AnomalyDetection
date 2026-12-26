@@ -4,8 +4,9 @@ import math
 from dataclasses import dataclass
 from typing import override
 
+from parameter_validator import ParameterValidator
+
 from .....neighbors_metric import NeighborsMetric
-from .....validators import ParameterValidator
 from ...method import ZeroShotMethod
 from ...parameter import ZeroShotParameters
 from .processor import MutualScoringProcessor
@@ -52,7 +53,7 @@ class MutualScoringParameters(ZeroShotParameters, method=ZeroShotMethod.MUTUAL_S
             deviation_threshold=self.deviation_threshold
         )
         ParameterValidator.require_instances(NeighborsMetric, metric=self.metric)
-        ParameterValidator.require_job_count(self.n_jobs)
+        ParameterValidator.require_job_counts(n_jobs=self.n_jobs)
         if self.n_neighbors <= 0:
             raise ValueError(
                 f"n_neighbors must be greater than 0, got {self.n_neighbors}"

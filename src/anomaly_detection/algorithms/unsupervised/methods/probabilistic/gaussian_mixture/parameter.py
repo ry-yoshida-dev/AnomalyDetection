@@ -4,10 +4,10 @@ from dataclasses import dataclass
 from typing import override
 
 from data_scaler import FeatureScaling
+from parameter_validator import ParameterValidator
 from sklearn.mixture import GaussianMixture
 
 from ......random_state import DEFAULT_RANDOM_STATE
-from ......validators import ParameterValidator
 from ....method import UnsupervisedMethod
 from ....parameter import UnsupervisedParameters
 from ....processors import SampleScoringProcessor
@@ -63,7 +63,7 @@ class GaussianMixtureParameters(
             CovarianceStructure, covariance=self.covariance
         )
         ParameterValidator.require_instances(FeatureScaling, scaling=self.scaling)
-        ParameterValidator.require_random_state(self.random_state)
+        ParameterValidator.require_seeds(random_state=self.random_state)
         if self.n_components <= 0:
             raise ValueError(
                 f"n_components must be greater than 0, got {self.n_components}"
