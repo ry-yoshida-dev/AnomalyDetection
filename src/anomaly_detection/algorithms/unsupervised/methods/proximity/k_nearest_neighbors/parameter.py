@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from typing import override
 
-from data_scaler import FeatureScaling, ScalingKind
+from data_scaler import FeatureScaling
 from sklearn.neighbors import NearestNeighbors
 
 from ......neighbors_metric import NeighborsMetric
@@ -57,14 +57,7 @@ class KNearestNeighborsParameters(
             raise ValueError(
                 f"n_neighbors must be greater than 0, got {self.n_neighbors}"
             )
-        is_origin_moved: bool = self.scaling.kind in (
-            ScalingKind.AFFINE,
-            ScalingKind.MONOTONIC,
-        )
-        if self.metric is NeighborsMetric.COSINE and is_origin_moved:
-            raise ValueError(
-                f"Cosine distance needs a scaling that keeps the origin, got {self.scaling}"
-            )
+        self.metric.require_compatible_scaling(self.scaling)
 
     @override
     def build_processor(self) -> KNearestNeighborsProcessor:

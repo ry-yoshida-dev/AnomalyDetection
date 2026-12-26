@@ -63,5 +63,9 @@ detector:
 from anomaly_detection import UnsupervisedMethodConfig
 from dictconfig_handler import DictConfigHandler
 
-processor = DictConfigHandler(cfg).build_dataclass(UnsupervisedMethodConfig, "detector").build_processor()
+processor = (
+    DictConfigHandler(cfg)
+    .build_dataclass(UnsupervisedMethodConfig, "detector")
+    .build_processor()
+)
 ```
